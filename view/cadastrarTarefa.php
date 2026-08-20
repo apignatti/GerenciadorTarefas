@@ -10,10 +10,15 @@
 
 <body>
     <?php
-    include "../controllers/ControllerTarefa.php";
+    include_once "../controllers/ControllerTarefa.php";
+    include_once "../controller/ControllerResponsavel.php";
 
-    $controller = new controllerTarefa();
-    $controller->cadastrar();
+    $controllerTarefa = new controllerTarefa();
+    $controllerResponsavel = new ControllerResponsavel();
+
+    $controllerTarefa->cadastrar();
+    $listaResponsaveis = $controllerResponsavel->listar();
+
     ?>
     <main class="main-container">
         <section>
@@ -48,8 +53,15 @@
                 <label for="id_responsavel">Registro Responsavel</label>
                 <select id = "id_responsavel" name= "id_responsavel">
                     <option value="" disabled selected>Selecione um responsável</option>
-                    <option value="1">Nome do responsável 1</option>
-                    <option value="2">Nome do responsável 2</option>
+                    <?php
+                        foreach($listarResponsaveis as $responsavel){     
+                    ?>
+                    <option value= <?= $responsavel->getId(); ?> >
+                        <?= $responsavel->getNome(); ?>
+                    </option>
+                    <?php
+                    }                   
+                    ?>
                 </select>
             </div>
             <div>

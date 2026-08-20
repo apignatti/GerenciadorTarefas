@@ -11,12 +11,16 @@
 <body>
     <?php
     $id = $_GET["id"];
-
     include "../controllers/ControllerTarefa.php";
+    include_once "../controllers/ControllerResponsavel.php";
 
-    $controller = new controllerTarefa();
-    $tarefa = $controller->buscarTarefa($id);
-    var_dump($tarefa);
+    $controllerTarefa = new ControllerTarefa();
+    $controlerResponsavel = new ControllerResponsavel();
+
+    $tarefa = $controllerTarefa->buscarTarefa($id);
+    $controllerTarefa->editar();
+
+    $listaResponsaveis = $controllerResponsavel->listar();
     ?>
     
     <main class="main-container">
@@ -53,9 +57,17 @@
                 <?= $tarefa->getResponsavel()->getNome(); ?>
                 <label for="id_responsavel">Registro Responsavel</label>
                 <select id = "id_responsavel" name= "id_responsavel">
-                    <option value="" disabled selected>Selecione um responsável</option>
-                    <option value="1">Nome do responsável 1</option>
-                    <option value="2">Nome do responsável 2</option>
+                    <?php
+                        foreach($listarResponsaveis as $responsavel){     
+                    ?>
+                    <option value= <?= $responsavel->getId(); ?> 
+                        <?php if ($tarefa->getResponsavel()->getId() === $responsavel->getId()) echo "selected"; ?>
+                    >
+                        <?= $responsavel->getNome(); ?>
+                    </option>
+                    <?php
+                    }                   
+                    ?>
                 </select>
             </div>
             <div>

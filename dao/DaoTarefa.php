@@ -29,7 +29,9 @@ class DaoTarefa
     }
 
     public function excluir($id):bool{
-        $sql = "DELETE" tarefa WHERE id = 
+        $sql = "DELETE FROM tarefa WHERE id = :id";
+        $stmt = $this->conn->prepare($sql);
+        return $stmt->execute([':id'=>$id]);
     }
 
     public function listarTodas():array{
